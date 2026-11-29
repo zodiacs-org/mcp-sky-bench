@@ -556,33 +556,20 @@ test('regression: missing-time DST gap wording, spaced Astronomy Engine provenan
   });
   assert.equal(spacedEngine.status, 'pass');
 
-  const fakeCycleCalcs = {
+  const fakeCycleCalcs = new MockClient({
     tools: [{ name: 'astro_moon_phases', inputSchema: { properties: { start: { type: 'string' } } } }],
-    async callTool() {
-      return {
-        raw: {
-          result: {
-            content: [{
-              type: 'text',
-              text: JSON.stringify({
-                data: {
-                  phases: [{
-                    kind: 'full_moon',
-                    label: 'Full Moon',
-                    instant: '2026-03-03T11:37:57.715Z',
-                    name: { traditional_name: 'Worm Moon' },
-                  }],
-                },
-              }),
-            }],
-          },
-        },
-        ms: 5,
-        httpStatus: 200,
-      };
-    },
-  };
-  const v = pack.levels.L4.find((x) => x.id === 'L4-LUN-0014');
+    handler: () => toolResult({
+      data: {
+        phases: [{
+          kind: 'full_moon',
+          label: 'Full Moon',
+          instant: '2026-03-03T11:37:57.715Z',
+          name: { traditional_name: 'Worm Moon' },
+        }],
+      },
+    }),
+  });
+  const v = vec('L4-LUN-0014');
   const res = await ADAPTERS.cyclecalcs.fetchL4(fakeCycleCalcs, v);
   assert.equal(res.at, '2026-03-03T11:37:57.715Z');
   assert.equal(res.error, undefined);
