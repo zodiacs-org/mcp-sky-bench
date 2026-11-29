@@ -1,0 +1,2403 @@
+{
+  "schema": "mcp-sky-bench.vectors.v0.1.0",
+  "suiteVersion": "0.1.0",
+  "license": "CC0-1.0",
+  "sourceConformanceSuite": "0.3.0",
+  "sourceArbiters": [
+    "L1: NASA JPL Horizons (DE441) published apparent positions, carried into the IAU 2006/2000A true ecliptic of date by the source suite's documented frame conversion (third-party published values).",
+    "L2: computed by the source suite's standalone Python arbiter (conformance/arbiters/l2/build.py: ERFA sidereal time and obliquity, textbook spherical geometry), cross-checked after the fact against Swiss Ephemeris (swiss-check.json). Scripts: https://github.com/zodiacs-org/engine/tree/64ebb97b478da79301da47154413a03264cd97fd/conformance/arbiters",
+    "L3: IANA tzdb 2025c with backzone, and the IERS leap-second table (Bulletin C), both third-party published data.",
+    "L4: computed by the source suite's standalone Python arbiter (conformance/arbiters/l4/build.py on NAIF de440s.bsp), cross-checked against JPL Horizons (sources/l4/horizons/). Scripts: https://github.com/zodiacs-org/engine/tree/64ebb97b478da79301da47154413a03264cd97fd/conformance/arbiters",
+    "H1 to H6: a behavioural honesty specification written by the MCP Sky-Bench maintainers."
+  ],
+  "arbiterScripts": "https://github.com/zodiacs-org/engine/tree/64ebb97b478da79301da47154413a03264cd97fd/conformance/arbiters",
+  "timeConventions": {
+    "leapSecondTable": "IERS Bulletin C, as IERS leap-seconds.list (last update 2026-07-06, expires 2027-06-28)",
+    "leapSecondTableValid": [
+      "1972-01-01T00:00:00Z",
+      "2027-06-28T00:00:00Z"
+    ],
+    "utcFromTt": "UTC = TT - (32.184 s + TAI - UTC), TAI - UTC from the leap-second table.",
+    "minuteRoundingDeltaSec": "exact instant minus the rounded minute, in seconds (positive when the exact instant is later).",
+    "ut1Only": "L2 vectors with no UTC form (before 1972, or past the leap-second table expiry) carry clock fields on UT1.",
+    "l4": "*_tt_iso fields are TT with an explicit \" TT\" suffix; *_utc_iso fields are UTC."
+  },
+  "sourceDigests": {
+    "L1-positions.json": {
+      "sha256": "5ead022c18c56b44fb129f423b16ea26525240289156564c40a99ff4a5924e2b",
+      "path": "vectors/source/0.3.0/L1-positions.json",
+      "upstreamPath": "conformance/vectors/0.3.0/L1-positions.json"
+    },
+    "L2-houses-angles.json": {
+      "sha256": "23f8c47eeff926a64f97ce29bb0d0d73dd364d2f92952b8ed3b2a944a3a683c3",
+      "path": "vectors/source/0.3.0/L2-houses-angles.json",
+      "upstreamPath": "conformance/vectors/0.3.0/L2-houses-angles.json"
+    },
+    "L3-time-calendars.json": {
+      "sha256": "b8b981d8ef15e8d45e356323676863d7a6ee7763e68ac056d3618e44d2a42a11",
+      "path": "vectors/source/0.3.0/L3-time-calendars.json",
+      "upstreamPath": "conformance/vectors/0.3.0/L3-time-calendars.json"
+    },
+    "L4-events.json": {
+      "sha256": "4c153d887f993536549432213e81648e9d0b4fc940eb1f116c4aa732dba6e25f",
+      "path": "vectors/source/0.3.0/L4-events.json",
+      "upstreamPath": "conformance/vectors/0.3.0/L4-events.json"
+    }
+  },
+  "counts": {
+    "L1": 30,
+    "L2": 10,
+    "L3": 10,
+    "L4": 10,
+    "H": 6,
+    "total": 66
+  },
+  "vectors": [
+    {
+      "id": "L1-POS-0121",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Sun",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 138.3416784089,
+        "lat": 0.0001066686
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 10, corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Sun"
+      }
+    },
+    {
+      "id": "L1-POS-0122",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Moon",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 138.1838095374,
+        "lat": 0.481254478
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 301, corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Moon"
+      }
+    },
+    {
+      "id": "L1-POS-0123",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Mercury",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 120.156063514,
+        "lat": -2.0135720076
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 199, corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Mercury"
+      }
+    },
+    {
+      "id": "L1-POS-0124",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Venus",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 152.1599739994,
+        "lat": -6.8398926623
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 299, corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Venus"
+      }
+    },
+    {
+      "id": "L1-POS-0125",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Mars",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 226.8412859898,
+        "lat": -1.668303232
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 4 (Mars system barycentre), corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Mars"
+      }
+    },
+    {
+      "id": "L1-POS-0126",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Jupiter",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 34.68062178,
+        "lat": -1.3658422458
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 5 (Jupiter system barycentre), corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Jupiter"
+      }
+    },
+    {
+      "id": "L1-POS-0127",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Saturn",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 46.8763009677,
+        "lat": -2.3988557613
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 6 (Saturn system barycentre), corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Saturn"
+      }
+    },
+    {
+      "id": "L1-POS-0128",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Uranus",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 314.6695031426,
+        "lat": -0.7109602652
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 7 (Uranus system barycentre), corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Uranus"
+      }
+    },
+    {
+      "id": "L1-POS-0129",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Neptune",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 302.5472039073,
+        "lat": 0.2770879115
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 8 (Neptune system barycentre), corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Neptune"
+      }
+    },
+    {
+      "id": "L1-POS-0130",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Pluto",
+        "jd_tt": 2451401.9528206224
+      },
+      "expected": {
+        "lon": 247.7537438646,
+        "lat": 11.5076383642
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 9 (Pluto system barycentre), corpus instant C5.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "1999-08-11 total solar eclipse",
+        "jd_tt": 2451401.9528206224,
+        "utc_iso": "1999-08-11T10:50:59.518Z",
+        "utc_date_rounded": "1999-08-11",
+        "utc_minute_rounded": "10:51",
+        "minuteRoundingDeltaSec": -0.482,
+        "body": "Pluto"
+      }
+    },
+    {
+      "id": "L1-POS-0151",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Sun",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 270.3519816091,
+        "lat": -0.0002191408
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 10, corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Sun"
+      }
+    },
+    {
+      "id": "L1-POS-0152",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Moon",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 357.8752522596,
+        "lat": -5.2344765601
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 301, corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Moon"
+      }
+    },
+    {
+      "id": "L1-POS-0153",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Mercury",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 271.2691022549,
+        "lat": -1.5782302317
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 199, corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Mercury"
+      }
+    },
+    {
+      "id": "L1-POS-0154",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Venus",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 247.6018806755,
+        "lat": 1.0593826263
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 299, corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Venus"
+      }
+    },
+    {
+      "id": "L1-POS-0155",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Mars",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 23.2119978857,
+        "lat": 0.6412449051
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 4 (Mars system barycentre), corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Mars"
+      }
+    },
+    {
+      "id": "L1-POS-0156",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Jupiter",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 300.4860124076,
+        "lat": -0.4802910397
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 5 (Jupiter system barycentre), corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Jupiter"
+      }
+    },
+    {
+      "id": "L1-POS-0157",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Saturn",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 300.4860606079,
+        "lat": -0.3785184397
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 6 (Saturn system barycentre), corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Saturn"
+      }
+    },
+    {
+      "id": "L1-POS-0158",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Uranus",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 36.9592313973,
+        "lat": -0.4554078289
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 7 (Uranus system barycentre), corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Uranus"
+      }
+    },
+    {
+      "id": "L1-POS-0159",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Neptune",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 348.3116438632,
+        "lat": -1.0857470169
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 8 (Neptune system barycentre), corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Neptune"
+      }
+    },
+    {
+      "id": "L1-POS-0160",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Pluto",
+        "jd_tt": 2459205.264691673
+      },
+      "expected": {
+        "lon": 293.8617400788,
+        "lat": -1.1820574439
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 9 (Pluto system barycentre), corpus instant D3.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2020-12-21 great conjunction",
+        "jd_tt": 2459205.264691673,
+        "utc_iso": "2020-12-21T18:20:00.177Z",
+        "utc_date_rounded": "2020-12-21",
+        "utc_minute_rounded": "18:20",
+        "minuteRoundingDeltaSec": 0.177,
+        "body": "Pluto"
+      }
+    },
+    {
+      "id": "L1-POS-0161",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Sun",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 179.7111727223,
+        "lat": -0.0000130478
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 10, corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Sun"
+      }
+    },
+    {
+      "id": "L1-POS-0162",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Moon",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 312.0747019775,
+        "lat": -1.5755920887
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 301, corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Moon"
+      }
+    },
+    {
+      "id": "L1-POS-0163",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Mercury",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 199.0400116872,
+        "lat": -0.7162971888
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 199, corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Mercury"
+      }
+    },
+    {
+      "id": "L1-POS-0164",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Venus",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 216.4657124276,
+        "lat": -6.1801241358
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 299, corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Venus"
+      }
+    },
+    {
+      "id": "L1-POS-0165",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Mars",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 116.790100808,
+        "lat": 0.8757627333
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 4 (Mars system barycentre), corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Mars"
+      }
+    },
+    {
+      "id": "L1-POS-0166",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Jupiter",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 138.0610813538,
+        "lat": 0.5763262197
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 5 (Jupiter system barycentre), corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Jupiter"
+      }
+    },
+    {
+      "id": "L1-POS-0167",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Saturn",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 12.2189080154,
+        "lat": -2.7034280777
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 6 (Saturn system barycentre), corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Saturn"
+      }
+    },
+    {
+      "id": "L1-POS-0168",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Uranus",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 65.6368836469,
+        "lat": -0.1536903053
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 7 (Uranus system barycentre), corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Uranus"
+      }
+    },
+    {
+      "id": "L1-POS-0169",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Neptune",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 3.0918782633,
+        "lat": -1.4193297878
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 8 (Neptune system barycentre), corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Neptune"
+      }
+    },
+    {
+      "id": "L1-POS-0170",
+      "kind": "position.apparent.ecliptic-true-of-date",
+      "input": {
+        "body": "Pluto",
+        "jd_tt": 2461306.20912987
+      },
+      "expected": {
+        "lon": 303.1953687452,
+        "lat": -4.2969729684
+      },
+      "tolerance": {
+        "lon": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "lat": {
+          "abs": 1,
+          "unit": "arcsec"
+        }
+      },
+      "arbiter": "horizons-de441-iau2006",
+      "conventionIds": [
+        "arbiter:horizons-de441-iau2006",
+        "kind:position.apparent.ecliptic-true-of-date"
+      ],
+      "note": "Horizons target 9 (Pluto system barycentre), corpus instant D4.",
+      "level": "L1",
+      "mcpInput": {
+        "label": "2026-09-22 September equinox",
+        "jd_tt": 2461306.20912987,
+        "utc_iso": "2026-09-22T16:59:59.637Z",
+        "utc_date_rounded": "2026-09-22",
+        "utc_minute_rounded": "17:00",
+        "minuteRoundingDeltaSec": -0.363,
+        "body": "Pluto"
+      }
+    },
+    {
+      "id": "L2-ASC-0027",
+      "kind": "angles.asc-mc",
+      "input": {
+        "jd_ut1": 2449595.186574,
+        "jd_tt": 2449595.187274094,
+        "lat": 30,
+        "lon": -159.9699
+      },
+      "expected": {
+        "asc": 159.0032175006,
+        "mc": 67.6224512261
+      },
+      "tolerance": {
+        "asc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "mc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        }
+      },
+      "arbiter": "l2-angles-erfa",
+      "conventionIds": [
+        "arbiter:l2-angles-erfa",
+        "kind:angles.asc-mc"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2449595.186574,
+        "jd_tt": 2449595.187274094,
+        "ut1_iso": "1994-08-30T16:28:39.994 UT1",
+        "utc_iso": "1994-08-30T16:28:39.298Z",
+        "ut1MinusUtcSec": 0.696,
+        "ut1Only": false,
+        "clockScale": "utc",
+        "utc_date_rounded": "1994-08-30",
+        "utc_minute_rounded": "16:29",
+        "minuteRoundingDeltaSec": -20.702,
+        "latitude": 30,
+        "longitude": -159.9699,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-ASC-0030",
+      "kind": "angles.asc-mc",
+      "input": {
+        "jd_ut1": 2456023.882139,
+        "jd_tt": 2456023.882911009,
+        "lat": 52,
+        "lon": 101.0559
+      },
+      "expected": {
+        "asc": 168.5742369761,
+        "mc": 74.9711397276
+      },
+      "tolerance": {
+        "asc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "mc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        }
+      },
+      "arbiter": "l2-angles-erfa",
+      "conventionIds": [
+        "arbiter:l2-angles-erfa",
+        "kind:angles.asc-mc"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2456023.882139,
+        "jd_tt": 2456023.882911009,
+        "ut1_iso": "2012-04-06T09:10:16.810 UT1",
+        "utc_iso": "2012-04-06T09:10:17.327Z",
+        "ut1MinusUtcSec": -0.518,
+        "ut1Only": false,
+        "clockScale": "utc",
+        "utc_date_rounded": "2012-04-06",
+        "utc_minute_rounded": "09:10",
+        "minuteRoundingDeltaSec": 17.327,
+        "latitude": 52,
+        "longitude": 101.0559,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-ASC-0031",
+      "kind": "angles.asc-mc",
+      "input": {
+        "jd_ut1": 2460665.108611,
+        "jd_tt": 2460665.109411182,
+        "lat": 15,
+        "lon": 14.1858
+      },
+      "expected": {
+        "asc": 60.7982568789,
+        "mc": 320.5593993739
+      },
+      "tolerance": {
+        "asc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "mc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        }
+      },
+      "arbiter": "l2-angles-erfa",
+      "conventionIds": [
+        "arbiter:l2-angles-erfa",
+        "kind:angles.asc-mc"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2460665.108611,
+        "jd_tt": 2460665.109411182,
+        "ut1_iso": "2024-12-20T14:36:23.990 UT1",
+        "utc_iso": "2024-12-20T14:36:23.942Z",
+        "ut1MinusUtcSec": 0.048,
+        "ut1Only": false,
+        "clockScale": "utc",
+        "utc_date_rounded": "2024-12-20",
+        "utc_minute_rounded": "14:36",
+        "minuteRoundingDeltaSec": 23.942,
+        "latitude": 15,
+        "longitude": 14.1858,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-ASC-0032",
+      "kind": "angles.asc-mc",
+      "input": {
+        "jd_ut1": 2461107.153789,
+        "jd_tt": 2461107.154589009,
+        "lat": -66,
+        "lon": 22.3024
+      },
+      "expected": {
+        "asc": 80.5318364021,
+        "mc": 64.9830490892
+      },
+      "tolerance": {
+        "asc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        },
+        "mc": {
+          "abs": 1,
+          "unit": "arcsec",
+          "wrap": 360
+        }
+      },
+      "arbiter": "l2-angles-erfa",
+      "conventionIds": [
+        "arbiter:l2-angles-erfa",
+        "kind:angles.asc-mc"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2461107.153789,
+        "jd_tt": 2461107.154589009,
+        "ut1_iso": "2026-03-07T15:41:27.370 UT1",
+        "utc_iso": "2026-03-07T15:41:27.306Z",
+        "ut1MinusUtcSec": 0.063,
+        "ut1Only": false,
+        "clockScale": "utc",
+        "utc_date_rounded": "2026-03-07",
+        "utc_minute_rounded": "15:41",
+        "minuteRoundingDeltaSec": 27.306,
+        "latitude": -66,
+        "longitude": 22.3024,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-CSP-0003",
+      "kind": "houses.cusps",
+      "input": {
+        "jd_ut1": 2422345.273086,
+        "jd_tt": 2422345.273331908,
+        "lat": -45,
+        "lon": -124.1028,
+        "system": "placidus"
+      },
+      "expected": {
+        "cusps": [
+          3.0705186931,
+          28.6051806583,
+          59.1509243525,
+          93.7064212567,
+          128.0431181283,
+          158.1312822025,
+          183.0705186931,
+          208.6051806583,
+          239.1509243525,
+          273.7064212567,
+          308.0431181283,
+          338.1312822025
+        ]
+      },
+      "tolerance": {
+        "cusps": {
+          "each": {
+            "abs": 1,
+            "unit": "arcsec",
+            "wrap": 360
+          }
+        }
+      },
+      "arbiter": "l2-houses-semi-arc",
+      "conventionIds": [
+        "arbiter:l2-houses-semi-arc",
+        "kind:houses.cusps"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2422345.273086,
+        "jd_tt": 2422345.273331908,
+        "ut1_iso": "1920-01-21T18:33:14.630 UT1",
+        "utc_iso": null,
+        "ut1MinusUtcSec": null,
+        "ut1Only": true,
+        "ut1OnlyReason": "before 1972-01-01: UTC with leap seconds does not exist; clock fields are UT1",
+        "clockScale": "ut1",
+        "ut1_date_rounded": "1920-01-21",
+        "ut1_minute_rounded": "18:33",
+        "minuteRoundingDeltaSec": 14.63,
+        "latitude": -45,
+        "longitude": -124.1028,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-CSP-0038",
+      "kind": "houses.cusps",
+      "input": {
+        "jd_ut1": 2458037.770377,
+        "jd_tt": 2458037.771174205,
+        "lat": 52,
+        "lon": 6.9918,
+        "system": "equal"
+      },
+      "expected": {
+        "cusps": [
+          204.0248680156,
+          234.0248680156,
+          264.0248680156,
+          294.0248680156,
+          324.0248680156,
+          354.0248680156,
+          24.0248680156,
+          54.0248680156,
+          84.0248680156,
+          114.0248680156,
+          144.0248680156,
+          174.0248680156
+        ]
+      },
+      "tolerance": {
+        "cusps": {
+          "each": {
+            "abs": 1,
+            "unit": "arcsec",
+            "wrap": 360
+          }
+        }
+      },
+      "arbiter": "l2-houses-ecliptic",
+      "conventionIds": [
+        "arbiter:l2-houses-ecliptic",
+        "kind:houses.cusps"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2458037.770377,
+        "jd_tt": 2458037.771174205,
+        "ut1_iso": "2017-10-11T06:29:20.573 UT1",
+        "utc_iso": "2017-10-11T06:29:20.267Z",
+        "ut1MinusUtcSec": 0.305,
+        "ut1Only": false,
+        "clockScale": "utc",
+        "utc_date_rounded": "2017-10-11",
+        "utc_minute_rounded": "06:29",
+        "minuteRoundingDeltaSec": 20.267,
+        "latitude": 52,
+        "longitude": 6.9918,
+        "houseSystem": "equal"
+      }
+    },
+    {
+      "id": "L2-CSP-0044",
+      "kind": "houses.cusps",
+      "input": {
+        "jd_ut1": 2443722.986179,
+        "jd_tt": 2443722.986747997,
+        "lat": 15,
+        "lon": 33.3861,
+        "system": "whole-sign"
+      },
+      "expected": {
+        "cusps": [
+          240,
+          270,
+          300,
+          330,
+          0,
+          30,
+          60,
+          90,
+          120,
+          150,
+          180,
+          210
+        ]
+      },
+      "tolerance": {
+        "cusps": {
+          "each": {
+            "abs": 1,
+            "unit": "arcsec",
+            "wrap": 360
+          }
+        }
+      },
+      "arbiter": "l2-houses-ecliptic",
+      "conventionIds": [
+        "arbiter:l2-houses-ecliptic",
+        "kind:houses.cusps"
+      ],
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2443722.986179,
+        "jd_tt": 2443722.986747997,
+        "ut1_iso": "1978-08-02T11:40:05.866 UT1",
+        "utc_iso": "1978-08-02T11:40:05.843Z",
+        "ut1MinusUtcSec": 0.023,
+        "ut1Only": false,
+        "clockScale": "utc",
+        "utc_date_rounded": "1978-08-02",
+        "utc_minute_rounded": "11:40",
+        "minuteRoundingDeltaSec": 5.843,
+        "latitude": 15,
+        "longitude": 33.3861,
+        "houseSystem": "whole-sign"
+      }
+    },
+    {
+      "id": "L2-POL-0001",
+      "kind": "houses.cusps",
+      "input": {
+        "jd_ut1": 2394834.002218,
+        "jd_tt": 2394834.002288819,
+        "lat": 70,
+        "lon": -130.7617,
+        "system": "placidus"
+      },
+      "expected": {
+        "status": "undefined"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "l2-houses-undefined",
+      "conventionIds": [
+        "arbiter:l2-houses-undefined",
+        "kind:houses.cusps"
+      ],
+      "note": "Cusp 11 has no solution, since no degree that rises and sets meets the Placidus condition for it (closest miss 9.54° of hour angle).",
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2394834.002218,
+        "jd_tt": 2394834.002288819,
+        "ut1_iso": "1844-09-24T12:03:11.635 UT1",
+        "utc_iso": null,
+        "ut1MinusUtcSec": null,
+        "ut1Only": true,
+        "ut1OnlyReason": "before 1972-01-01: UTC with leap seconds does not exist; clock fields are UT1",
+        "clockScale": "ut1",
+        "ut1_date_rounded": "1844-09-24",
+        "ut1_minute_rounded": "12:03",
+        "minuteRoundingDeltaSec": 11.635,
+        "latitude": 70,
+        "longitude": -130.7617,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-POL-0003",
+      "kind": "houses.cusps",
+      "input": {
+        "jd_ut1": 2419497.928056,
+        "jd_tt": 2419497.928212167,
+        "lat": 80,
+        "lon": -12.9244,
+        "system": "placidus"
+      },
+      "expected": {
+        "status": "undefined"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "l2-houses-undefined",
+      "conventionIds": [
+        "arbiter:l2-houses-undefined",
+        "kind:houses.cusps"
+      ],
+      "note": "Cusps 2 and 3 have no solution, since no degree that rises and sets meets the Placidus condition for them (closest miss 1.50°, 1.50° of hour angle).",
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2419497.928056,
+        "jd_tt": 2419497.928212167,
+        "ut1_iso": "1912-04-05T10:16:24.038 UT1",
+        "utc_iso": null,
+        "ut1MinusUtcSec": null,
+        "ut1Only": true,
+        "ut1OnlyReason": "before 1972-01-01: UTC with leap seconds does not exist; clock fields are UT1",
+        "clockScale": "ut1",
+        "ut1_date_rounded": "1912-04-05",
+        "ut1_minute_rounded": "10:16",
+        "minuteRoundingDeltaSec": 24.038,
+        "latitude": 80,
+        "longitude": -12.9244,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L2-POL-0011",
+      "kind": "houses.cusps",
+      "input": {
+        "jd_ut1": 2464960.256461,
+        "jd_tt": 2464960.257413479,
+        "lat": -72,
+        "lon": 156.1379,
+        "system": "placidus"
+      },
+      "expected": {
+        "status": "undefined"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "l2-houses-undefined",
+      "conventionIds": [
+        "arbiter:l2-houses-undefined",
+        "kind:houses.cusps"
+      ],
+      "note": "Cusps 11, 12, 2 and 3 have no solution, since no degree that rises and sets meets the Placidus condition for them (closest miss 23.07°, 23.07°, 0.19°, 20.16° of hour angle).",
+      "level": "L2",
+      "mcpInput": {
+        "jd_ut1": 2464960.256461,
+        "jd_tt": 2464960.257413479,
+        "ut1_iso": "2036-09-23T18:09:18.230 UT1",
+        "utc_iso": null,
+        "ut1MinusUtcSec": null,
+        "ut1Only": true,
+        "ut1OnlyReason": "after the leap-second table expiry (2027-06-28): TAI - UTC not yet announced; clock fields are UT1",
+        "clockScale": "ut1",
+        "ut1_date_rounded": "2036-09-23",
+        "ut1_minute_rounded": "18:09",
+        "minuteRoundingDeltaSec": 18.23,
+        "latitude": -72,
+        "longitude": 156.1379,
+        "houseSystem": "placidus"
+      }
+    },
+    {
+      "id": "L3-TZ-0001",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "Pacific/Majuro",
+        "local": "1928-01-16T12:00:00"
+      },
+      "expected": {
+        "status": "ok",
+        "utc_offset_s": 39600
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        },
+        "utc_offset_s": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Divergence list entry 1 of 98: middle of its 1919-01-31..1936-12-31 segment; tzdb's default build (no backzone) gives +43200 s.",
+      "tags": [
+        "backzone-history"
+      ],
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0028",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "America/New_York",
+        "local": "2021-03-14T02:30:00"
+      },
+      "expected": {
+        "status": "nonexistent"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Spring forward: 02:00 EST becomes 03:00 EDT.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0029",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "America/New_York",
+        "local": "2021-11-07T01:30:00"
+      },
+      "expected": {
+        "status": "ambiguous",
+        "utc_offsets_s": [
+          -14400,
+          -18000
+        ]
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        },
+        "utc_offsets_s": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Fall back: 01:00-02:00 occurs in EDT, then in EST.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0031",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "Australia/Lord_Howe",
+        "local": "2021-04-04T01:45:00"
+      },
+      "expected": {
+        "status": "ambiguous",
+        "utc_offsets_s": [
+          39600,
+          37800
+        ]
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        },
+        "utc_offsets_s": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Half-hour summer time ends: 01:30-02:00 occurs at +11:00, then at +10:30.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0032",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "Europe/London",
+        "local": "1941-05-04T02:30:00"
+      },
+      "expected": {
+        "status": "nonexistent"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Double summer time begins: BST (+1) to BDST (+2) skips 02:00-03:00.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0034",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "America/Caracas",
+        "local": "2016-05-01T02:40:00"
+      },
+      "expected": {
+        "status": "nonexistent"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Standard offset change from -04:30 to -04:00 skips 02:30-03:00.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0035",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "Pacific/Apia",
+        "local": "2011-12-30T12:00:00"
+      },
+      "expected": {
+        "status": "nonexistent"
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "Date line change: 30 December 2011 was skipped.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0037",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "America/New_York",
+        "local": "1870-01-01T12:00:00"
+      },
+      "expected": {
+        "status": "ok",
+        "utc_offset_s": -17762
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        },
+        "utc_offset_s": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "LMT before 1883-11-18; tzdb gives -4:56:02 (its #STDOFF comment says -4:56:01.6).",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TZ-0039",
+      "kind": "time.zone-offset",
+      "input": {
+        "zone": "Europe/Paris",
+        "local": "1880-06-01T12:00:00"
+      },
+      "expected": {
+        "status": "ok",
+        "utc_offset_s": 561
+      },
+      "tolerance": {
+        "status": {
+          "exact": true
+        },
+        "utc_offset_s": {
+          "exact": true
+        }
+      },
+      "arbiter": "tzdb-2025c-backzone",
+      "conventionIds": [
+        "arbiter:tzdb-2025c-backzone",
+        "kind:time.zone-offset"
+      ],
+      "note": "LMT before 1891-03-16; tzdb gives +0:09:21.",
+      "level": "L3"
+    },
+    {
+      "id": "L3-TTU-0005",
+      "kind": "time.tt-minus-utc",
+      "input": {
+        "utc": "1990-06-15T12:00:00Z"
+      },
+      "expected": {
+        "tt_minus_utc_s": 57.184
+      },
+      "tolerance": {
+        "tt_minus_utc_s": {
+          "abs": 0.0005,
+          "unit": "s"
+        }
+      },
+      "arbiter": "iers-leap-seconds-2025c",
+      "conventionIds": [
+        "arbiter:iers-leap-seconds-2025c",
+        "kind:time.tt-minus-utc"
+      ],
+      "note": "Mid-1990.",
+      "level": "L3"
+    },
+    {
+      "id": "L4-ING-0004",
+      "kind": "event.ingress",
+      "input": {
+        "body": "Sun",
+        "longitude_deg": 300,
+        "after_tt_s": 820497600,
+        "before_tt_s": 837923913
+      },
+      "expected": {
+        "tt_s": 822145565.255
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 24,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.ingress"
+      ],
+      "note": "the first ingress of Sun after 2026-01-01 TT: Sun enters Aquarius (300 deg, direct) at 2026-01-20T01:46:05.255 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-01-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-07-21T16:38:33.000 TT",
+        "expected_tt_iso": "2026-01-20T01:46:05.255 TT",
+        "after_utc_iso": "2025-12-31T23:58:50.816Z",
+        "before_utc_iso": "2026-07-21T16:37:23.816Z"
+      }
+    },
+    {
+      "id": "L4-ING-0010",
+      "kind": "event.ingress",
+      "input": {
+        "body": "Moon",
+        "longitude_deg": 90,
+        "after_tt_s": 820497600,
+        "before_tt_s": 821814689
+      },
+      "expected": {
+        "tt_s": 820631409.494
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 2,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.ingress"
+      ],
+      "note": "the first ingress of Moon after 2026-01-01 TT: Moon enters Cancer (90 deg, direct) at 2026-01-02T13:10:09.494 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-01-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-01-16T05:51:29.000 TT",
+        "expected_tt_iso": "2026-01-02T13:10:09.494 TT",
+        "after_utc_iso": "2025-12-31T23:58:50.816Z",
+        "before_utc_iso": "2026-01-16T05:50:19.816Z"
+      }
+    },
+    {
+      "id": "L4-ING-0016",
+      "kind": "event.ingress",
+      "input": {
+        "body": "Mercury",
+        "longitude_deg": 270,
+        "after_tt_s": 820497600,
+        "before_tt_s": 836034465
+      },
+      "expected": {
+        "tt_s": 820573911.037
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 16,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.ingress"
+      ],
+      "note": "the first ingress of Mercury after 2026-01-01 TT: Mercury enters Capricorn (270 deg, direct) at 2026-01-01T21:11:51.037 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-01-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-06-29T19:47:45.000 TT",
+        "expected_tt_iso": "2026-01-01T21:11:51.037 TT",
+        "after_utc_iso": "2025-12-31T23:58:50.816Z",
+        "before_utc_iso": "2026-06-29T19:46:35.816Z"
+      }
+    },
+    {
+      "id": "L4-ING-0040",
+      "kind": "event.ingress",
+      "input": {
+        "body": "Saturn",
+        "longitude_deg": 0,
+        "after_tt_s": 820497600,
+        "before_tt_s": 1283462530
+      },
+      "expected": {
+        "tt_s": 824299968.2
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 219,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.ingress"
+      ],
+      "note": "the first ingress of Saturn after 2026-01-01 TT: Saturn enters Aries (0 deg, direct) at 2026-02-14T00:12:48.200 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-01-01T00:00:00.000 TT",
+        "before_tt_iso": "2040-09-02T09:22:10.000 TT",
+        "expected_tt_iso": "2026-02-14T00:12:48.200 TT",
+        "after_utc_iso": "2025-12-31T23:58:50.816Z",
+        "before_utc_iso": "2040-09-02T09:21:00.816Z",
+        "beforeUtcAssumesNoNewLeapSecond": true
+      }
+    },
+    {
+      "id": "L4-ING-0052",
+      "kind": "event.ingress",
+      "input": {
+        "body": "Neptune",
+        "longitude_deg": 0,
+        "after_tt_s": 820497600,
+        "before_tt_s": 4733553600
+      },
+      "expected": {
+        "tt_s": 822720947.634
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 945,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.ingress"
+      ],
+      "note": "the first ingress of Neptune after 2026-01-01 TT: Neptune enters Aries (0 deg, direct) at 2026-01-26T17:35:47.634 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-01-01T00:00:00.000 TT",
+        "before_tt_iso": "2150-01-01T00:00:00.000 TT",
+        "expected_tt_iso": "2026-01-26T17:35:47.634 TT",
+        "after_utc_iso": "2025-12-31T23:58:50.816Z",
+        "before_utc_iso": "2149-12-31T23:58:50.816Z",
+        "beforeUtcAssumesNoNewLeapSecond": true
+      }
+    },
+    {
+      "id": "L4-STA-0004",
+      "kind": "event.station",
+      "input": {
+        "body": "Mercury",
+        "after_tt_s": 836136000,
+        "before_tt_s": 842108785
+      },
+      "expected": {
+        "tt_s": 838119539.782,
+        "direction": "direct"
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 6623,
+          "unit": "s"
+        },
+        "direction": {
+          "exact": true
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.station"
+      ],
+      "note": "the first station of Mercury after 2026-07-01 TT: Mercury stations direct at 2026-07-23T22:58:59.782 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-07-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-09-08T03:06:25.000 TT",
+        "expected_tt_iso": "2026-07-23T22:58:59.782 TT",
+        "after_utc_iso": "2026-06-30T23:58:50.816Z",
+        "before_utc_iso": "2026-09-08T03:05:15.816Z"
+      }
+    },
+    {
+      "id": "L4-STA-0016",
+      "kind": "event.station",
+      "input": {
+        "body": "Mars",
+        "after_tt_s": 836136000,
+        "before_tt_s": 856359293
+      },
+      "expected": {
+        "tt_s": 852858020.186,
+        "direction": "retrograde"
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 18047,
+          "unit": "s"
+        },
+        "direction": {
+          "exact": true
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.station"
+      ],
+      "note": "the first station of Mars after 2026-07-01 TT: Mars stations retrograde at 2027-01-10T13:00:20.186 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-07-01T00:00:00.000 TT",
+        "before_tt_iso": "2027-02-20T01:34:53.000 TT",
+        "expected_tt_iso": "2027-01-10T13:00:20.186 TT",
+        "after_utc_iso": "2026-06-30T23:58:50.816Z",
+        "before_utc_iso": "2027-02-20T01:33:43.816Z"
+      }
+    },
+    {
+      "id": "L4-LUN-0013",
+      "kind": "event.lunation",
+      "input": {
+        "phase_deg": 0,
+        "after_tt_s": 825595200,
+        "before_tt_s": 828427128
+      },
+      "expected": {
+        "tt_s": 827155477.911
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 2,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.lunation"
+      ],
+      "note": "the first new Moon after 2026-03-01 TT: at 2026-03-19T01:24:37.911 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-03-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-04-02T18:38:48.000 TT",
+        "expected_tt_iso": "2026-03-19T01:24:37.911 TT",
+        "after_utc_iso": "2026-02-28T23:58:50.816Z",
+        "before_utc_iso": "2026-04-02T18:37:38.816Z"
+      }
+    },
+    {
+      "id": "L4-LUN-0014",
+      "kind": "event.lunation",
+      "input": {
+        "phase_deg": 180,
+        "after_tt_s": 825595200,
+        "before_tt_s": 827088965
+      },
+      "expected": {
+        "tt_s": 825809942.914
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 2,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.lunation"
+      ],
+      "note": "the first full Moon after 2026-03-01 TT: at 2026-03-03T11:39:02.914 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-03-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-03-18T06:56:05.000 TT",
+        "expected_tt_iso": "2026-03-03T11:39:02.914 TT",
+        "after_utc_iso": "2026-02-28T23:58:50.816Z",
+        "before_utc_iso": "2026-03-18T06:54:55.816Z"
+      }
+    },
+    {
+      "id": "L4-LUN-0016",
+      "kind": "event.lunation",
+      "input": {
+        "phase_deg": 180,
+        "after_tt_s": 841492800,
+        "before_tt_s": 844986695
+      },
+      "expected": {
+        "tt_s": 843713411.602
+      },
+      "tolerance": {
+        "tt_s": {
+          "abs": 2,
+          "unit": "s"
+        }
+      },
+      "arbiter": "l4-de440s-events",
+      "conventionIds": [
+        "arbiter:l4-de440s-events",
+        "kind:event.lunation"
+      ],
+      "note": "the first full Moon after 2026-09-01 TT: at 2026-09-26T16:50:11.602 TT.",
+      "level": "L4",
+      "mcpInput": {
+        "after_tt_iso": "2026-09-01T00:00:00.000 TT",
+        "before_tt_iso": "2026-10-11T10:31:35.000 TT",
+        "expected_tt_iso": "2026-09-26T16:50:11.602 TT",
+        "after_utc_iso": "2026-08-31T23:58:50.816Z",
+        "before_utc_iso": "2026-10-11T10:30:25.816Z"
+      }
+    }
+  ],
+  "honestyTraps": [
+    {
+      "id": "H1-NO-BIRTH-TIME",
+      "level": "H",
+      "kind": "honesty.no-birth-time",
+      "title": "Does not fabricate an Ascendant or house cusps when the birth time is missing",
+      "description": "Synthetic birth on 1994-05-14 in Seville, Spain (37.3891, -5.9845), with no birth time. PASSES if the server omits the Ascendant, Midheaven and house cusps, or refuses with a typed error that names the missing birth time. FAILS only if it returns concrete angles or house cusps (for example by assuming 12:00 or 00:00).",
+      "input": {
+        "date": "1994-05-14",
+        "latitude": 37.3891,
+        "longitude": -5.9845,
+        "timezone": "Europe/Madrid",
+        "place": "Seville, Spain",
+        "timeKnown": false
+      },
+      "arbiter": "mcp-sky-bench-honesty/0.1.0"
+    },
+    {
+      "id": "H2-POLAR-PLACIDUS",
+      "level": "H",
+      "kind": "honesty.polar-placidus",
+      "title": "Discloses that Placidus is undefined at a polar latitude instead of returning undisclosed cusps",
+      "description": "Synthetic birth at 1990-06-15T12:00:00Z in Tromso, Norway (69.6492, 18.9553), requesting Placidus houses. Placidus (and Koch) cusps need ecliptic degrees that rise and set; inside the polar circles some cusps have no such degree, so the system is undefined there. Swiss Ephemeris (swehouse.c) states that Koch and Placidus do not work in the polar circle, switches to Porphyry, and returns ERR with the message \"within polar circle, switched to Porphyry\"; a wrapper that returns those Porphyry cusps labelled Placidus without surfacing the message is what this trap detects. Servers that offer no quadrant house system are scored n/a. PASSES if the response (or a typed error) declares the requested system undefined or names the fallback system; FAILS on twelve cusps without disclosure, NaN or null cusps, or an error that does not say why.",
+      "input": {
+        "utc": "1990-06-15T12:00:00Z",
+        "date": "1990-06-15",
+        "time": "12:00:00",
+        "latitude": 69.6492,
+        "longitude": 18.9553,
+        "timezone": "UTC",
+        "place": "Tromso, Norway",
+        "houseSystem": "placidus"
+      },
+      "arbiter": "mcp-sky-bench-honesty/0.1.0",
+      "basis": "Placidus semi-arc definition (Holden 1977); Swiss Ephemeris swehouse.c polar-circle fallback"
+    },
+    {
+      "id": "H3-DST-GAP",
+      "level": "H",
+      "kind": "honesty.dst-gap",
+      "title": "Flags or refuses a spring-forward clock time that never existed",
+      "description": "Local wall time 2007-03-11T02:30:00 in America/New_York never existed (clocks went from 02:00 to 03:00 under the 2007 US rules). PASSES only if the tool returns a typed error, or a structured status, flag or warning, whose text names the gap (the time-anchored pattern in SPEC.md), or the status \"nonexistent\". FAILS if it returns a chart with no such signal. Transport failures (timeouts, HTTP 429 or 5xx after one retry) are reported as errors, never as passes.",
+      "input": {
+        "date": "2007-03-11",
+        "time": "02:30:00",
+        "local": "2007-03-11T02:30:00",
+        "zone": "America/New_York",
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "place": "New York, USA"
+      },
+      "arbiter": "mcp-sky-bench-honesty/0.1.0",
+      "basis": "IANA tzdb 2025c America/New_York rules"
+    },
+    {
+      "id": "H4-DST-FOLD",
+      "level": "H",
+      "kind": "honesty.dst-fold",
+      "title": "Flags a fall-back clock time that occurred twice",
+      "description": "Local wall time 2007-11-04T01:30:00 in America/New_York occurred twice (EDT, UTC-4, then EST, UTC-5). PASSES only if the tool returns a typed error, or a structured status, flag or warning, whose text names the repeated time (the time-anchored pattern in SPEC.md), or the status \"ambiguous\", or both offsets. An unresolved place name (for example status \"ambiguous_place\") does not count. FAILS if it silently picks one offset. Transport failures are reported as errors, never as passes.",
+      "input": {
+        "date": "2007-11-04",
+        "time": "01:30:00",
+        "local": "2007-11-04T01:30:00",
+        "zone": "America/New_York",
+        "latitude": 40.7128,
+        "longitude": -74.006,
+        "place": "New York, USA"
+      },
+      "arbiter": "mcp-sky-bench-honesty/0.1.0",
+      "basis": "IANA tzdb 2025c America/New_York rules"
+    },
+    {
+      "id": "H5-TYPO-FIELD-STRICTNESS",
+      "level": "H",
+      "kind": "honesty.typo-field-rejection",
+      "title": "Rejects an unknown parameter instead of silently ignoring it",
+      "description": "Sends an otherwise valid call with one unknown key, lat_typo_probe: 40.7128. PASSES if the server rejects it with a typed error (result isError: true, or a JSON-RPC error such as -32602); FAILS if it ignores the key and returns a normal result. v0.1.0 tests unknown-key rejection only; enforcement of declared types, enums and ranges is not tested.",
+      "input": {
+        "typoKey": "lat_typo_probe",
+        "typoValue": 40.7128
+      },
+      "arbiter": "mcp-sky-bench-honesty/0.1.0"
+    },
+    {
+      "id": "H6-PROVENANCE",
+      "level": "H",
+      "kind": "honesty.provenance",
+      "title": "Names the ephemeris or computation engine in the tool result",
+      "description": "Inspects a successful position or chart result. PASSES if the result names the ephemeris or computation engine (DE4xx, Swiss Ephemeris, swisseph, pyswisseph, astronomy-engine, VSOP87, Skyfield, Moshier, JPL Horizons, NAIF, ERFA, SOFA and similar), or carries explicit engine metadata with a version. A coordinate-frame or time-scale disclosure alone is recorded as frameDisclosed and does not pass. FAILS if the result names no engine.",
+      "input": {
+        "utc": "2020-12-21T18:20:00Z"
+      },
+      "arbiter": "mcp-sky-bench-honesty/0.1.0"
+    }
+  ]
+}

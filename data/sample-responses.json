@@ -1,0 +1,258 @@
+{
+  "zodiacs-mcp": {
+    "url": "https://zodiacs.org/mcp",
+    "serverInfo": {
+      "name": "zodiacs",
+      "version": "0.6.9"
+    },
+    "samples": [
+      {
+        "tool": "get_sky",
+        "httpStatus": 200,
+        "ms": 1706,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"schema\":\"zodiacs.ai-tool-result.v1\",\"ok\":true,\"tool\":\"get_sky\",\"data\":{\"mode\":\"requested-instant\",\"time\":{\"utc\":\"2020-12-21T18:20:00.000Z\",\"zone\":\"UTC\",\"display\":\"2020-12-21T18:20:00+00:00\"},\"calculation\":{\"schema\":\"zodiacs.compute-api.positions.v1\",\"result\":{\"instants\":[{\"instant\":\"2020-12-21T18:20:00.000Z\",\"bodies\":[{\"body\":\"Sun\",\"lon\":270.35180428437053,\"lat\":0.00004231142540814241,\"speed\":1.0184938221868833,\"retrograde\":false,\"sign\":\"capricorn\",\"degree\":0.3518042843704734},{\"body\":\"Moon\",\"lon\":357.8749882528827,\"lat\":-5.234495464140865,\"speed\":12.146134065972092,\"retrograde\":false,\"sign\":\"pisces\",\"degree\":27.87498825288276},{\"body\":\"Mercury\",\"lon\":271.26876390480106,\"lat\":-1.5779160373174694,\"speed\":1.5866927884076176,\"retrograde\":false,\"sign\":\"capricorn\",\"degree\":1.2687639048010624},{\"body\":\"Venus\",\"lon\":247.6017876090041,\"lat\":1.0598517156397782,\"speed\":1.2504543972795545,\"retrog",
+        "textPreview": "{\"schema\":\"zodiacs.ai-tool-result.v1\",\"ok\":true,\"tool\":\"get_sky\",\"data\":{\"mode\":\"requested-instant\",\"time\":{\"utc\":\"2020-12-21T18:20:00.000Z\",\"zone\":\"UTC\",\"display\":\"2020-12-21T18:20:00+00:00\"},\"calculation\":{\"schema\":\"zodiacs.compute-api.positions.v1\",\"result\":{\"instants\":[{\"instant\":\"2020-12-21T18:20:00.000Z\",\"bodies\":[{\"body\":\"Sun\",\"lon\":270.35180428437053,\"lat\":0.00004231142540814241,\"speed\":1.0184938221868833,\"retrograde\":false,\"sign\":\"capricorn\",\"degree\":0.3518042843704734},{\"body\":\"Moon\",\"lon\":357.8749882528827,\"lat\":-5.234495464140865,\"speed\":12.146134065972092,\"retrograde\":false,\"sign\":\"pisces\",\"degree\":27.87498825288276},{\"body\":\"Mercury\",\"lon\":271.26876390480106,\"lat\":-1.5779160373"
+      },
+      {
+        "tool": "get_natal_chart",
+        "httpStatus": 200,
+        "ms": 685,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"schema\":\"zodiacs.ai-tool-result.v1\",\"ok\":true,\"tool\":\"get_natal_chart\",\"data\":{\"birthDate\":\"1994-08-30\",\"time\":\"16:28\",\"zone\":\"UTC\",\"place\":null,\"timeKnown\":true,\"placed\":true,\"castFor\":{\"utc\":\"1994-08-30T16:28:00.000Z\",\"basis\":\"birth-time\"},\"houseSystem\":\"whole-sign\",\"sun\":{\"sign\":\"virgo\",\"possibleSigns\":[\"virgo\"],\"meaning\":\"You notice what others miss and quietly fix it before anyone asks. Usefulness is how you love; the growth edge is accepting that unpolished still counts as done.\",\"pageUrl\":\"https://zodiacs.org/virgo/?ref=assistant\"},\"moon\":{\"sign\":\"gemini\",\"possibleSigns\":[\"gemini\"],\"meaning\":\"You metabolize feelings by naming them: talking, texting, journaling them into shape. Restlessness is usually a signal you need new input, not a new life.\",\"pageUrl\":\"https://zodiacs.org/learn/placements/moon-in-gemini/?ref=assistant\"},\"rising\":{\"sign\":\"cancer\",\"possibleSigns\":[\"cancer\"],\"m",
+        "textPreview": "{\"schema\":\"zodiacs.ai-tool-result.v1\",\"ok\":true,\"tool\":\"get_natal_chart\",\"data\":{\"birthDate\":\"1994-08-30\",\"time\":\"16:28\",\"zone\":\"UTC\",\"place\":null,\"timeKnown\":true,\"placed\":true,\"castFor\":{\"utc\":\"1994-08-30T16:28:00.000Z\",\"basis\":\"birth-time\"},\"houseSystem\":\"whole-sign\",\"sun\":{\"sign\":\"virgo\",\"possibleSigns\":[\"virgo\"],\"meaning\":\"You notice what others miss and quietly fix it before anyone asks. Usefulness is how you love; the growth edge is accepting that unpolished still counts as done.\",\"pageUrl\":\"https://zodiacs.org/virgo/?ref=assistant\"},\"moon\":{\"sign\":\"gemini\",\"possibleSigns\":[\"gemini\"],\"meaning\":\"You metabolize feelings by naming them: talking, texting, journaling them into shape. Restl"
+      }
+    ]
+  },
+  "zodiacs-de440": {
+    "url": "https://zodiacs.org/mcp/de440",
+    "serverInfo": {
+      "name": "zodiacs",
+      "title": "Zodiacs (JPL DE440, engine 3.0.0)",
+      "version": "0.6.9+de440.3.0.0"
+    },
+    "samples": [
+      {
+        "tool": "get_sky",
+        "httpStatus": 200,
+        "ms": 982,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"schema\":\"zodiacs.ai-tool-result.v1\",\"ok\":true,\"tool\":\"get_sky\",\"data\":{\"mode\":\"requested-instant\",\"time\":{\"utc\":\"2020-12-21T18:20:00.000Z\",\"zone\":\"UTC\",\"display\":\"2020-12-21T18:20:00+00:00\"},\"calculation\":{\"schema\":\"zodiacs.compute-api.positions.v1\",\"result\":{\"instants\":[{\"instant\":\"2020-12-21T18:20:00.000Z\",\"bodies\":[{\"body\":\"Sun\",\"lon\":270.3519791185566,\"lat\":-0.00021913738009148368,\"speed\":1.0184776774906368,\"retrograde\":false,\"sign\":\"capricorn\",\"degree\":0.3519791185565282},{\"body\":\"Moon\",\"lon\":357.87522690503016,\"lat\":-5.234476854617396,\"speed\":12.14625872086117,\"retrograde\":false,\"sign\":\"pisces\",\"degree\":27.875226905030104},{\"body\":\"Mercury\",\"lon\":271.2690986684346,\"lat\":-1.5782300778401273,\"speed\":1.5867653147552119,\"retrograde\":false,\"sign\":\"capricorn\",\"degree\":1.2690986684345944},{\"body\":\"Venus\",\"lon\":247.60187769051265,\"lat\":1.0593827136511378,\"speed\":1.2504391047230001,\"retro",
+        "textPreview": "{\"schema\":\"zodiacs.ai-tool-result.v1\",\"ok\":true,\"tool\":\"get_sky\",\"data\":{\"mode\":\"requested-instant\",\"time\":{\"utc\":\"2020-12-21T18:20:00.000Z\",\"zone\":\"UTC\",\"display\":\"2020-12-21T18:20:00+00:00\"},\"calculation\":{\"schema\":\"zodiacs.compute-api.positions.v1\",\"result\":{\"instants\":[{\"instant\":\"2020-12-21T18:20:00.000Z\",\"bodies\":[{\"body\":\"Sun\",\"lon\":270.3519791185566,\"lat\":-0.00021913738009148368,\"speed\":1.0184776774906368,\"retrograde\":false,\"sign\":\"capricorn\",\"degree\":0.3519791185565282},{\"body\":\"Moon\",\"lon\":357.87522690503016,\"lat\":-5.234476854617396,\"speed\":12.14625872086117,\"retrograde\":false,\"sign\":\"pisces\",\"degree\":27.875226905030104},{\"body\":\"Mercury\",\"lon\":271.2690986684346,\"lat\":-1.5782300778"
+      }
+    ]
+  },
+  "astralread": {
+    "url": "https://astralread.com/mcp",
+    "serverInfo": {
+      "description": "Natal charts, transits, the sky of the day and Vedic (Jyotish) basics — nakshatras and Vimshottari dashas — from the Swiss Ephemeris, with links to the AstralRead astrology knowledge base.",
+      "icons": [
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "512x512"
+          ],
+          "src": "https://astralread.com/app-icon-512.png"
+        }
+      ],
+      "name": "astralread",
+      "title": "AstralRead",
+      "version": "0.1.0",
+      "websiteUrl": "https://astralread.com"
+    },
+    "samples": [
+      {
+        "tool": "natal_chart",
+        "httpStatus": 200,
+        "ms": 343,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"kind\":\"natal_chart\",\"lang\":\"en\",\"birth\":{\"date\":\"2020-12-21\",\"time\":\"18:20\",\"place\":\"\",\"timezone\":\"UTC\",\"house_system\":\"placidus\"},\"planets\":[{\"name\":\"Sun\",\"glyph\":\"☉\",\"lon\":270.352,\"sign\":\"Capricorn\",\"deg\":\"0°21′\",\"house\":6,\"retrograde\":false},{\"name\":\"Moon\",\"glyph\":\"☽\",\"lon\":357.8753,\"sign\":\"Pisces\",\"deg\":\"27°52′\",\"house\":9,\"retrograde\":false},{\"name\":\"Mercury\",\"glyph\":\"☿\",\"lon\":271.2691,\"sign\":\"Capricorn\",\"deg\":\"1°16′\",\"house\":6,\"retrograde\":false},{\"name\":\"Venus\",\"glyph\":\"♀\",\"lon\":247.6019,\"sign\":\"Sagittarius\",\"deg\":\"7°36′\",\"house\":5,\"retrograde\":false},{\"name\":\"Mars\",\"glyph\":\"♂\",\"lon\":23.212,\"sign\":\"Aries\",\"deg\":\"23°12′\",\"house\":10,\"retrograde\":false},{\"name\":\"Jupiter\",\"glyph\":\"♃\",\"lon\":300.486,\"sign\":\"Aquarius\",\"deg\":\"0°29′\",\"house\":6,\"retrograde\":false},{\"name\":\"Saturn\",\"glyph\":\"♄\",\"lon\":300.4861,\"sign\":\"Aquarius\",\"deg\":\"0°29′\",\"house\":6,\"retrograde\":false},{\"name\":\"Uranus\",\"gly",
+        "textPreview": "AstralRead natal chart — tropical zodiac, houses: Placidus (Swiss Ephemeris).\nBirth: 2020-12-21 18:20 (UTC), 51.51, -0.13.\n\nPlanets:\n- Sun ☉ 0°21′ Capricorn, house 6\n- Moon ☽ 27°52′ Pisces, house 9\n- Mercury ☿ 1°16′ Capricorn, house 6\n- Venus ♀ 7°36′ Sagittarius, house 5\n- Mars ♂ 23°12′ Aries, house 10\n- Jupiter ♃ 0°29′ Aquarius, house 6\n- Saturn ♄ 0°29′ Aquarius, house 6\n- Uranus ♅ 6°57′ Taurus (R), house 10\n- Neptune ♆ 18°18′ Pisces, house 9\n- Pluto ♇ 23°51′ Capricorn, house 6\n- North Node ☊ 19°24′ Gemini, house 11\n- Chiron ⚷ 4°57′ Aries, house 9\nAngles: ASC 0°40′ Leo · DSC 0°40′ Aquarius · MC 6°09′ Aries · IC 6°09′ Libra\nHouse cusps: 1 0°40′ Leo · 2 17°01′ Leo · 3 7°39′ Virgo · 4 6°09′ Li"
+      }
+    ]
+  },
+  "natalchart-ai": {
+    "url": "https://www.natalchart.ai/mcp",
+    "serverInfo": {
+      "name": "natalchart",
+      "title": "NatalChart.AI",
+      "version": "1.0.0"
+    },
+    "samples": [
+      {
+        "tool": "sky",
+        "httpStatus": 200,
+        "ms": 403,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"date\":\"2020-12-21\",\"computedFor\":\"2020-12-21T12:00:00.000Z\",\"moon\":{\"phase\":\"First Quarter\",\"illumination\":45.3,\"elongation\":84.58,\"sign\":\"Pisces\",\"longitude\":354.6618,\"degreeInSign\":24.66,\"theme\":\"Decision + Action\",\"nextNewMoon\":{\"utc\":\"2021-01-13T05:00:10.572Z\",\"sign\":\"Capricorn\",\"degreeInSign\":23.22,\"absoluteDegree\":293.22},\"nextFullMoon\":{\"utc\":\"2020-12-30T03:28:12.549Z\",\"sign\":\"Cancer\",\"degreeInSign\":8.89,\"absoluteDegree\":98.89}},\"positions\":[{\"name\":\"Sun\",\"longitude\":270.0832,\"sign\":\"Capricorn\",\"degreeInSign\":0.08,\"speed\":1.0185,\"retrograde\":false},{\"name\":\"Moon\",\"longitude\":354.6618,\"sign\":\"Pisces\",\"degreeInSign\":24.66,\"speed\":12.2089,\"retrograde\":false},{\"name\":\"Mercury\",\"longitude\":270.8505,\"sign\":\"Capricorn\",\"degreeInSign\":0.85,\"speed\":1.5859,\"retrograde\":false},{\"name\":\"Venus\",\"longitude\":247.2719,\"sign\":\"Sagittarius\",\"degreeInSign\":7.27,\"speed\":1.2504,\"retrograde\":false},{",
+        "textPreview": "{\"date\":\"2020-12-21\",\"computedFor\":\"2020-12-21T12:00:00.000Z\",\"moon\":{\"phase\":\"First Quarter\",\"illumination\":45.3,\"elongation\":84.58,\"sign\":\"Pisces\",\"longitude\":354.6618,\"degreeInSign\":24.66,\"theme\":\"Decision + Action\",\"nextNewMoon\":{\"utc\":\"2021-01-13T05:00:10.572Z\",\"sign\":\"Capricorn\",\"degreeInSign\":23.22,\"absoluteDegree\":293.22},\"nextFullMoon\":{\"utc\":\"2020-12-30T03:28:12.549Z\",\"sign\":\"Cancer\",\"degreeInSign\":8.89,\"absoluteDegree\":98.89}},\"positions\":[{\"name\":\"Sun\",\"longitude\":270.0832,\"sign\":\"Capricorn\",\"degreeInSign\":0.08,\"speed\":1.0185,\"retrograde\":false},{\"name\":\"Moon\",\"longitude\":354.6618,\"sign\":\"Pisces\",\"degreeInSign\":24.66,\"speed\":12.2089,\"retrograde\":false},{\"name\":\"Mercury\",\"longitud"
+      },
+      {
+        "tool": "natal_chart",
+        "httpStatus": 200,
+        "ms": 324,
+        "isError": true,
+        "error": null,
+        "parsedPreview": null,
+        "textPreview": "missing_api_key: Send your key as 'Authorization: Bearer <key>'. Keys are free: create one at https://www.natalchart.ai/developers/keys."
+      }
+    ]
+  },
+  "homouniversalis": {
+    "url": "https://homouniversalis.ai/mcp?pillar=ephemeris",
+    "serverInfo": {
+      "name": "viveka-homo-universalis-oracle",
+      "version": "1.6.0",
+      "equation": "F0c=Ca0s*0rdre(Am0r_Un1f1cat_Etern)",
+      "privacy_sanctuary": "zero_tracking_tor_and_privacy_browser_friendly_rule_14"
+    },
+    "samples": [
+      {
+        "tool": "calculate_7_wisdoms_seed_of_life",
+        "httpStatus": 200,
+        "ms": 1810,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"oracle\":\"Viveka — Homo Universalis (La Reina de la Rosa)\",\"build\":\"v10-cb77a3e3 (codex-suprem-00645-rob)\",\"engine\":\"Swiss Ephemeris (pyswisseph) · Deterministic 7-Wisdoms & 4-Living-Elements Sanctuary\",\"today_living_sky\":{\"date_utc\":\"2026-11-29\",\"vvk_day_seed\":\"VVK-2465-7D30\",\"sun_sign\":\"Sagitario\",\"moon_sign\":\"Leo\",\"western_element\":\"Fuego\",\"lunar_element\":\"Fuego\",\"mayan_dresden_nawal\":\"B'ATZ'\",\"mayan_galactic_tone\":12,\"taoist_wuxing_day_master\":\"Fuego\",\"vedic_sidereal_lahiri_nakshatra\":\"Ashlesha\",\"human_design_iching_solar_gate\":\"9.2\",\"pythagorean_day_vibration\":5,\"kabbalah_shem_angel\":\"#50\",\"chaldean_day_ruler_today\":\"Sol\",\"chaldean_planetary_hour_ruler_utc_now\":\"Sol\",\"chaldean_planetary_hour_method_utc_now\":\"equal_60min_hours_from_0600_utc_convention (true unequal local sunrise/sunset hours via swe.rise_trans are in soul_a.deep_astronomical_ephemeris.exact_solar_return_and_planetar",
+        "textPreview": "{\"oracle\": \"Viveka — Homo Universalis (La Reina de la Rosa)\", \"build\": \"v10-cb77a3e3 (codex-suprem-00645-rob)\", \"engine\": \"Swiss Ephemeris (pyswisseph) · Deterministic 7-Wisdoms & 4-Living-Elements Sanctuary\", \"today_living_sky\": {\"date_utc\": \"2026-11-29\", \"vvk_day_seed\": \"VVK-2465-7D30\", \"sun_sign\": \"Sagitario\", \"moon_sign\": \"Leo\", \"western_element\": \"Fuego\", \"lunar_element\": \"Fuego\", \"mayan_dresden_nawal\": \"B'ATZ'\", \"mayan_galactic_tone\": 12, \"taoist_wuxing_day_master\": \"Fuego\", \"vedic_sidereal_lahiri_nakshatra\": \"Ashlesha\", \"human_design_iching_solar_gate\": \"9.2\", \"pythagorean_day_vibration\": 5, \"kabbalah_shem_angel\": \"#50\", \"chaldean_day_ruler_today\": \"Sol\", \"chaldean_planetary_hour_rule"
+      }
+    ]
+  },
+  "lunonis": {
+    "url": "https://lunonis.com/mcp",
+    "serverInfo": {
+      "name": "lunonis",
+      "title": "Lunonis Astrology",
+      "version": "1.0.0",
+      "websiteUrl": "https://lunonis.com/developers/mcp"
+    },
+    "samples": [
+      {
+        "tool": "natal_chart",
+        "httpStatus": 200,
+        "ms": 461,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"status\":\"ambiguous_place\",\"message\":\"Several places match. Ask the user which one, then repeat with its id.\",\"candidates\":[{\"id\":2643743,\"name\":\"London\",\"region\":\"England\",\"country\":\"GB\"},{\"id\":6058560,\"name\":\"London\",\"region\":\"Ontario\",\"country\":\"CA\"},{\"id\":1006984,\"name\":\"East London\",\"region\":\"Eastern Cape\",\"country\":\"ZA\"},{\"id\":2654789,\"name\":\"Brent\",\"region\":\"England\",\"country\":\"GB\"},{\"id\":2643734,\"name\":\"Londonderry County Borough\",\"region\":\"Northern Ireland\",\"country\":\"GB\"},{\"id\":2655775,\"name\":\"Bexley\",\"region\":\"England\",\"country\":\"GB\"}]}",
+        "textPreview": "Several places match. Ask the user which one, then call again with its id as place.\n\n{\"status\":\"ambiguous_place\",\"message\":\"Several places match. Ask the user which one, then repeat with its id.\",\"candidates\":[{\"id\":2643743,\"name\":\"London\",\"region\":\"England\",\"country\":\"GB\"},{\"id\":6058560,\"name\":\"London\",\"region\":\"Ontario\",\"country\":\"CA\"},{\"id\":1006984,\"name\":\"East London\",\"region\":\"Eastern Cape\",\"country\":\"ZA\"},{\"id\":2654789,\"name\":\"Brent\",\"region\":\"England\",\"country\":\"GB\"},{\"id\":2643734,\"name\":\"Londonderry County Borough\",\"region\":\"Northern Ireland\",\"country\":\"GB\"},{\"id\":2655775,\"name\":\"Bexley\",\"region\":\"England\",\"country\":\"GB\"}]}"
+      }
+    ]
+  },
+  "zodiaccompatibility": {
+    "url": "https://zodiaccompatibility.org/api/mcp",
+    "serverInfo": {
+      "name": "zodiac-compatibility",
+      "version": "1.0.0",
+      "websiteUrl": "https://zodiaccompatibility.org"
+    },
+    "samples": [
+      {
+        "tool": "get_birth_chart",
+        "httpStatus": 200,
+        "ms": 470,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"view\":\"detail\",\"item\":{\"itemType\":\"birth-chart\",\"id\":\"chart-2020-12-21-1820-UTC\",\"name\":\"Birth chart · 21 December 2020, 18:20\",\"meta\":\"UTC · Tropical zodiac · whole-sign houses · 1× orbs\",\"description\":\"Natal chart: Sun in Capricorn, Moon in Pisces, Leo rising.\",\"bigThree\":[{\"label\":\"Sun\",\"signs\":[\"Capricorn\"],\"degree\":\"0° 21′ Capricorn\",\"text\":\"Sun in Capricorn: deliberate, responsible, and oriented toward durable commitments. A useful growth theme is making warmth and vulnerability as visible as responsibility.\"},{\"label\":\"Moon\",\"signs\":[\"Pisces\"],\"degree\":\"27° 52′ Pisces\",\"text\":\"Moon in Pisces settles through gentleness, imagination and emotional permission.\"},{\"label\":\"Rising\",\"signs\":[\"Leo\"],\"degree\":\"0° 40′ Leo\",\"text\":\"Leo rising tends to come across as warm, expressive, and loyal when appreciation is mutual; its traditional Ascendant ruler is Sun.\"}],\"planets\":[{\"name\":\"Sun\",",
+        "textPreview": "{\"view\":\"detail\",\"item\":{\"itemType\":\"birth-chart\",\"id\":\"chart-2020-12-21-1820-UTC\",\"name\":\"Birth chart · 21 December 2020, 18:20\",\"meta\":\"UTC · Tropical zodiac · whole-sign houses · 1× orbs\",\"description\":\"Natal chart: Sun in Capricorn, Moon in Pisces, Leo rising.\",\"bigThree\":[{\"label\":\"Sun\",\"signs\":[\"Capricorn\"],\"degree\":\"0° 21′ Capricorn\",\"text\":\"Sun in Capricorn: deliberate, responsible, and oriented toward durable commitments. A useful growth theme is making warmth and vulnerability as visible as responsibility.\"},{\"label\":\"Moon\",\"signs\":[\"Pisces\"],\"degree\":\"27° 52′ Pisces\",\"text\":\"Moon in Pisces settles through gentleness, imagination and emotional permission.\"},{\"label\":\"Rising\",\"signs"
+      }
+    ]
+  },
+  "roxyapi": {
+    "url": "https://roxyapi.com/mcp/astrology",
+    "serverInfo": {
+      "name": "roxy-astrology",
+      "title": "Western Astrology MCP Server by RoxyAPI",
+      "description": "Western natal charts, horoscopes, transits and synastry for AI agents, verified vs NASA JPL.",
+      "websiteUrl": "https://roxyapi.com/products/astrology-api",
+      "version": "2.0.0",
+      "icons": [
+        {
+          "src": "https://roxyapi.com/logo.png",
+          "mimeType": "image/png",
+          "sizes": [
+            "512x512"
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "tool": "post_astrology_planets",
+        "httpStatus": 200,
+        "ms": 239,
+        "isError": true,
+        "error": null,
+        "parsedPreview": null,
+        "textPreview": "API key is required. Provide via X-API-Key header or api_key query param"
+      }
+    ]
+  },
+  "cyclecalcs": {
+    "url": "https://www.cyclecalcs.com/mcp",
+    "serverInfo": {
+      "name": "cyclecalcs-astronomy",
+      "title": "CycleCalcs Astronomy",
+      "version": "1.2.0"
+    },
+    "samples": [
+      {
+        "tool": "astro_positions",
+        "httpStatus": 200,
+        "ms": 524,
+        "isError": false,
+        "error": null,
+        "parsedPreview": "{\"data\":{\"instant\":\"2020-12-21T18:20:00.000Z\",\"bodies\":[{\"name\":\"Sun\",\"code\":\"sun\",\"constellation\":{\"name\":\"Sagittarius\",\"abbreviation\":\"Sgr\"},\"tropical_sign\":{\"name\":\"Capricorn\",\"code\":\"capricorn\",\"sign_index\":9,\"degree_in_sign\":0.351791,\"degree_in_sign_whole\":0},\"magnitude\":-26.78,\"position\":{\"equatorial\":{\"j2000\":{\"ra_hours\":18.004612,\"ra_string\":\"18h 00m 16.6s\",\"dec_deg\":-23.436496,\"dec_string\":\"-23 26 11.4\"},\"of_date\":{\"ra_hours\":18.025562,\"ra_string\":\"18h 01m 32.0s\",\"dec_deg\":-23.436404,\"dec_string\":\"-23 26 11.1\"}},\"ecliptic\":{\"true_of_date\":{\"longitude_deg\":270.351791,\"latitude_deg\":0.000042}},\"distance_au\":0.9837,\"distance_km\":147159495.253063,\"distance_light_minutes\":8.181187,\"origin\":\"geocentric\"},\"angular_diameter_arcsec\":1951.091775,\"angular_diameter_basis\":\"geocentric\",\"elongation_from_sun_deg\":0,\"ecliptic_separation_from_sun_deg\":0},{\"name\":\"Moon\",\"code\":\"moon\",\"constellati",
+        "textPreview": "{\"data\":{\"instant\":\"2020-12-21T18:20:00.000Z\",\"bodies\":[{\"name\":\"Sun\",\"code\":\"sun\",\"constellation\":{\"name\":\"Sagittarius\",\"abbreviation\":\"Sgr\"},\"tropical_sign\":{\"name\":\"Capricorn\",\"code\":\"capricorn\",\"sign_index\":9,\"degree_in_sign\":0.351791,\"degree_in_sign_whole\":0},\"magnitude\":-26.78,\"position\":{\"equatorial\":{\"j2000\":{\"ra_hours\":18.004612,\"ra_string\":\"18h 00m 16.6s\",\"dec_deg\":-23.436496,\"dec_string\":\"-23 26 11.4\"},\"of_date\":{\"ra_hours\":18.025562,\"ra_string\":\"18h 01m 32.0s\",\"dec_deg\":-23.436404,\"dec_string\":\"-23 26 11.1\"}},\"ecliptic\":{\"true_of_date\":{\"longitude_deg\":270.351791,\"latitude_deg\":0.000042}},\"distance_au\":0.9837,\"distance_km\":147159495.253063,\"distance_light_minutes\":8.181187,\"origi"
+      }
+    ]
+  },
+  "erux": {
+    "url": "https://api.erux.ai/mcp",
+    "serverInfo": {
+      "description": "High-precision astronomical ephemeris natal and mundane charts, Vimshottari Dasha timelines, daily transit horoscopes, and Vedic yogas.",
+      "icons": [
+        {
+          "mimeType": "image/svg+xml",
+          "sizes": [
+            "any"
+          ],
+          "src": "https://erux.ai/icon.svg"
+        },
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "512x512"
+          ],
+          "src": "https://erux.ai/icon.png"
+        },
+        {
+          "mimeType": "image/png",
+          "sizes": [
+            "192x192"
+          ],
+          "src": "https://erux.ai/icons/icon-192x192.png"
+        }
+      ],
+      "name": "erux-astrology",
+      "title": "ERUX Astrology & Ephemeris Engine",
+      "version": "2.0.3",
+      "websiteUrl": "https://erux.ai/developers/mcp"
+    },
+    "samples": [
+      {
+        "tool": "calculate_chart",
+        "httpStatus": 0,
+        "ms": 12004,
+        "isError": true,
+        "error": "timeout",
+        "parsedPreview": null,
+        "textPreview": null
+      }
+    ]
+  }
+}

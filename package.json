@@ -1,0 +1,47 @@
+{
+  "name": "@zodiacs/mcp-sky-bench",
+  "version": "0.1.0",
+  "description": "Open conformance and honesty benchmark for astrology and ephemeris MCP servers, scored against published arbiter vectors (JPL Horizons DE441, IANA tzdb, IERS) plus an MIT reference MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zodiacs-org/mcp-sky-bench.git"
+  },
+  "homepage": "https://github.com/zodiacs-org/mcp-sky-bench",
+  "bugs": "https://github.com/zodiacs-org/mcp-sky-bench/issues",
+  "bin": {
+    "mcp-sky-bench": "./bin/mcp-sky-bench.mjs",
+    "zodiacs-reference-mcp": "./reference-server/server.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "reference-server",
+    "vectors",
+    "ADAPTER_TEMPLATE.mjs",
+    "README.md",
+    "SPEC.md",
+    "BADGES.md",
+    "SCORECARD.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build:vectors": "node scripts/build-vectors.mjs",
+    "census": "node scripts/registry-census.mjs",
+    "bench:reference": "node bin/mcp-sky-bench.mjs --target reference",
+    "bench:live": "node bin/mcp-sky-bench.mjs --live-only",
+    "bench:all": "node bin/mcp-sky-bench.mjs --all",
+    "audit:url": "node bin/mcp-sky-bench.mjs --url",
+    "report": "node scripts/generate-scorecard.mjs",
+    "verify": "node scripts/verify-all.mjs",
+    "lint:dashes": "node scripts/lint-dashes.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@zodiacs/engine": "3.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

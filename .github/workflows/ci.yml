@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: test (${{ matrix.os }}, node ${{ matrix.node }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        node: ['20', '22']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Scorecard matches results/
+        run: npm run report -- --check
+      - name: House style (no em or en dashes, no machine-specific paths)
+        run: npm run lint:dashes
+      - name: Zero em or en dashes (grep)
+        if: runner.os == 'Linux'
+        run: |
+          if grep -rnP '\x{2014}|\x{2013}' *.md scripts bin lib reference-server tests package.json ADAPTER_TEMPLATE.mjs .github; then
+            echo "Found em or en dashes"
+            exit 1
+          fi
