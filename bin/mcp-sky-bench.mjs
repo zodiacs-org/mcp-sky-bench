@@ -306,7 +306,7 @@ export const ADAPTERS = {
       label: 'Zodiacs Live Default (zodiacs.org/mcp)',
       registryName: 'org.zodiacs/astrology',
       url: 'https://zodiacs.org/mcp',
-      ephemerisClaim: 'astronomy-engine default (hosted)',
+      ephemerisClaim: 'NASA JPL DE440 (engine 3.0.0)',
     }],
   ].map(([id, cfg]) => [id, {
     ...cfg,
