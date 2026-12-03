@@ -81,6 +81,10 @@ The HTTP transport listens on 127.0.0.1 only, serves `/mcp` and `/health`, and r
 
 Licensing of the dependency: `@zodiacs/engine` 3.0.0 is published as `MIT AND CC-BY-4.0`. Its `LICENSING.md` (shipped in the npm package) records open questions about some third-party data terms (IERS Earth-orientation data, CDS star values, ESA Hipparcos non-commercial terms) that its maintainers have noted and not settled. Read it before redistributing the engine.
 
+## Verification
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/zodiacs-org-mcp-sky-bench-q3jjqm?v=940ce53a4964d6fdc5e191d767ffe942&variant=verified)](https://m8ven.ai/mcp/zodiacs-org-mcp-sky-bench-q3jjqm?s=readme)
+
 ## Licence
 
 - Harness, scripts, tests and reference server: MIT, see [LICENSE](LICENSE).
